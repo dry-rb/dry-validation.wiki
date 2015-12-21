@@ -1,5 +1,3 @@
-### Form Validation With Coercions
-
 Probably the most common use case is to validate form params. This is a special
 kind of a validation for a couple of reasons:
 

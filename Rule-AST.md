@@ -1,5 +1,3 @@
-## Rule AST
-
 Internally, `dry-validation` uses a simple AST representation of rules and errors
 to produce rule objects and error messages. If you would like to programatically
 generate rules, it is a very simple process:

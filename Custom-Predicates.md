@@ -33,4 +33,4 @@ end
 You need to provide error messages for your custom predicates if you want them
 to work with `Schema#call(input).messages` interface.
 
-You can learn how to do that in the [Error Messages](https://github.com/dryrb/dry-validation#error-messages) section.
+You can learn how to do that in the [Error Messages](https://github.com/dryrb/dry-validation/wiki/Error-Messages) section.

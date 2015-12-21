@@ -2,81 +2,6 @@
 
 This wiki documents dry-validation API.
 
-### Nested Hash
-
-We are free to define validations for anything, including deeply nested structures:
-
-``` ruby
-require 'dry-validation'
-
-class Schema < Dry::Validation::Schema
-  key(:address) do |address|
-    address.hash? do
-      address.key(:city) do |city|
-        city.min_size?(3)
-      end
-
-      address.key(:street) do |street|
-        street.filled?
-      end
-
-      address.key(:country) do |country|
-        country.key(:name, &:filled?)
-        country.key(:code, &:filled?)
-      end
-    end
-  end
-end
-
-schema = Schema.new
-
-errors = schema.call({}).messages
-
-puts errors.inspect
-# { :address => ["address is missing"] }
-
-errors = schema.call(address: { city: 'NYC' }).messages
-
-puts errors.to_h.inspect
-# {
-#   :address => [
-#     { :street => [["street is missing"], nil] },
-#     { :country => [["country is missing"], nil] }
-#   ]
-# }
-```
-
-### Array Elements
-
-You can use `each` rule for validating each element in an array:
-
-``` ruby
-class Schema < Dry::Validation::Schema
-  key(:phone_numbers) do |phone_numbers|
-    phone_numbers.array? do
-      phone_numbers.each(&:str?)
-    end
-  end
-end
-
-schema = Schema.new
-
-errors = schema.call(phone_numbers: '').messages
-
-puts errors.inspect
-# { :phone_numbers => [["phone_numbers must be an array"], ""] }
-
-errors = schema.call(phone_numbers: ['123456789', 123456789]).messages
-
-puts errors.inspect
-# {
-#   :phone_numbers => [
-#     [{ :phone_numbers => [["phone_numbers must be a string"], 123456789] }],
-#     ["123456789", 123456789]
-#   ]
-# }
-```
-
 ### Rules Depending On Other Rules
 
 When a rule needs input from other rules and depends on their results you can
@@ -101,50 +26,6 @@ end
 
 Notice that you must add `:password_confirmation` error message configuration if
 you want to have the error converted to a message.
-
-### Form Validation With Coercions
-
-Probably the most common use case is to validate form params. This is a special
-kind of a validation for a couple of reasons:
-
-* The input is a hash with stringified keys
-* The input include values that are strings, hashes or arrays
-* Prior validation, we need to coerce values and symbolize keys based on the
-  information from rules
-
-For that reason, `dry-validation` ships with `Schema::Form` class:
-
-``` ruby
-require 'dry-validation'
-require 'dry/validation/schema/form'
-
-class UserFormSchema < Dry::Validation::Schema::Form
-  key(:email) { |value| value.str? & value.filled? }
-
-  key(:age) { |value| value.int? & value.gt?(18) }
-end
-
-schema = UserFormSchema.new
-
-errors = schema.call('email' => '', 'age' => '18').messages
-
-puts errors.inspect
-# {
-#   :email => [["email must be filled"], nil],
-#   :age => [["age must be greater than 18"], 18]
-# }
-```
-
-There are few major differences between how it works here and in `ActiveModel`:
-
-* We have type checking as predicates, ie `gt?(18)` will not be applied if the value
-  is not an integer
-* Thus, error messages are provided *only for the rules that failed*
-* There's a planned feature for generating "validation hints" which lists information
-  about all possible rules
-* Coercion is handled by `dry-data` coercible hash using its `form.*` types that
-  are dedicated for this type of coercions
-* It's very easy to add your own types and coercions (more info/docs coming soon)
 
 ### Defining Custom Predicates
 

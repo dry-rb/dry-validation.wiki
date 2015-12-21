@@ -1,6 +1,6 @@
-We are free to define validations for anything, including deeply nested structures.
-
 ## Nested Hash
+
+To define validation rules for a nested hash you can use the same DSL on a specific key:
 
 ``` ruby
 require 'dry-validation'

@@ -10,7 +10,6 @@ For that reason, `dry-validation` ships with `Schema::Form` class:
 
 ``` ruby
 require 'dry-validation'
-require 'dry/validation/schema/form'
 
 class UserFormSchema < Dry::Validation::Schema::Form
   key(:email) { |value| value.str? & value.filled? }

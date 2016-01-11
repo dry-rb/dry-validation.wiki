@@ -39,4 +39,4 @@ puts rules.map(&:to_ary).inspect
 ```
 
 Complete docs for the AST format are coming soon, for now please refer to
-[this spec](https://github.com/dryrb/dry-validation/blob/master/spec/unit/rule_compiler_spec.rb).
+[this spec](https://github.com/dryrb/dry-logic/blob/master/spec/unit/rule_compiler_spec.rb).

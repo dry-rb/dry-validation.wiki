@@ -83,7 +83,7 @@ You will need to create a custom predicate to achieve this.
 | `validates :attr, length: { is: int }`      | `key(:attr) { |attr| attr.size?(int) }`     |
 
 ### 2.8 Numericality
-Active Record determins numericality either by trying to convert the value to a number using Float, or using a Regex if you specify `only_integer: true`.
+Active Record determines numericality either by trying to convert the value to a number using Float, or using a Regex if you specify `only_integer: true`.
 
 In Dry Validation, you can either validate by data type using the build in type predicates  `.int?` `.float?` and `.decimal?` or define a custom predicate to test if the value is a number regardless of data type.
 
@@ -105,10 +105,10 @@ end
 ```
 The examples in the table below use the predicate example above, but you could use `.int?`, `.float?`, `.decimal?` in its place.
 
-| Active Record                                                     | Dry Validation Predicate                           |
+| Active Record                                                     | Dry Validation                                     |
 |-------------------------------------------------------------------|----------------------------------------------------|
 | `validates :name, numericality: true`                             | `key(:attr){ |attr| attr.value_is_a_number? }`     |
-| `validates :attr, numericality: { only_integer: true }`           | `key(:attr){ |attr| attr.value_is_a_number? & attr.format?(/\A[+-]?\d+\Z/) }`|
+| `validates :attr, numericality: { only_integer: true }`           | `key(:attr){ |attr| attr.format?(/\A[+-]?\d+\Z/) }`|
 | `validates :attr, numericality: { greater_than: int }`            | `key(:attr){ |attr| attr.value_is_a_number? & attr.gt?(int) }`               |
 | `validates :attr, numericality: { greater_than_or_equal_to: int }`| `key(:attr){ |attr| attr.value_is_a_number? & attr.gteq?(int) }`             |
 | `validates :attr, numericality: { less_than: int }`               | `key(:attr){ |attr| attr.value_is_a_number? & attr.lt?(int) }`               |

@@ -96,7 +96,7 @@ def value_is_a_number?(value)
     false
   else
     begin
-      Kernel.Float(raw_value)
+      Kernel.Float(value)
     rescue ArgumentError, TypeError
       false
     end

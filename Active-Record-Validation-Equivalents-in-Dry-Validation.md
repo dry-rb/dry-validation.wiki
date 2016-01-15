@@ -83,17 +83,51 @@ You will need to create a custom predicate to achieve this.
 | `validates :attr, length: { is: int }`      | `key(:attr) { |attr| attr.size?(int) }`     |
 
 ### 2.8 Numericality
+Active Record determins numericality either by trying to convert the value to a number using Float, or using a Regex if you specify `only_integer: true`.
+
+In Dry Validation, you can either validate by data type using the build in type predicates  `.int?` `.float?` and `.decimal?` or define a custom predicate to test if the value is a number regardless of data type.
+
+You could use the predicate below to acheive this. Copied from rails 'activemodel/lib/active_model/validations/numericality.rb', line 58
+
+```ruby
+def value_is_a_number?(value)
+  case value
+  when %r\A0[xX]/
+    false
+  else
+    begin
+      Kernel.Float(raw_value)
+    rescue ArgumentError, TypeError
+      false
+    end
+  end
+end
+```
+The examples in the table below use the predicate example above, but you could use `.int?`, `.float?`, `.decimal?` in its place.
+
 | Active Record                                                     | Dry Validation Predicate                           |
 |-------------------------------------------------------------------|----------------------------------------------------|
-| `validates :name, numericality: true`                             | Custom Predicate                                   |
-| `validates :attr, numericality: { only_integer: true }`           | `key(:attr){ |attr| attr.format?(/\A[+-]?\d+\Z/) }`|
-| `validates :attr, numericality: { greater_than: int }`            | `key(:attr){ |attr| attr.gt?(int) }`               |
-| `validates :attr, numericality: { greater_than_or_equal_to: int }`| `key(:attr){ |attr| attr.gteq?(int) }`             |
-| `validates :attr, numericality: { less_than: int }`               | `key(:attr){ |attr| attr.lt?(int) }`               |
-| `validates :attr, numericality: { less_than_or_equal_to: int }`   | `key(:attr){ |attr| attr.lteq?(int) }`             |
-| `validates :attr, numericality: { equal_to: int }`                | `key(:attr){ |attr| attr.eql?(int) }`              |
+| `validates :name, numericality: true`                             | `key(:attr){ |attr| attr.value_is_a_number? }`     |
+| `validates :attr, numericality: { only_integer: true }`           | `key(:attr){ |attr| attr.value_is_a_number? & attr.format?(/\A[+-]?\d+\Z/) }`|
+| `validates :attr, numericality: { greater_than: int }`            | `key(:attr){ |attr| attr.value_is_a_number? & attr.gt?(int) }`               |
+| `validates :attr, numericality: { greater_than_or_equal_to: int }`| `key(:attr){ |attr| attr.value_is_a_number? & attr.gteq?(int) }`             |
+| `validates :attr, numericality: { less_than: int }`               | `key(:attr){ |attr| attr.value_is_a_number? & attr.lt?(int) }`               |
+| `validates :attr, numericality: { less_than_or_equal_to: int }`   | `key(:attr){ |attr| attr.value_is_a_number? & attr.lteq?(int) }`             |
+| `validates :attr, numericality: { equal_to: int }`                | `key(:attr){ |attr| attr.value_is_a_number? & attr.eql?(int) }`              |
 | `validates :attr, numericality: { odd: int }`                     | custom predicate                                   |
 | `validates :attr, numericality: { even: int }`                    | custom predicate                                   |
+
+Whilst dry validation does not have a build in predicate for odd and even, it is not difficult to add. You could use:
+
+```ruby
+def odd?(value)
+  value.to_i.odd
+end
+
+def even?(value)
+  value.to_i.even
+end
+```
 
 ### 2.9 presence
 | Active Record Validation          | Dry Validation                       |

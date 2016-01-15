@@ -21,8 +21,8 @@ or the short-hand:
 require 'dry-validation'
 
 class Schema < Dry::Validation::Schema
-  key(:email, &:filled? }
-  key(:name, &:filled? }
+  key(:email, &:filled?)
+  key(:name, &:filled?)
 end
 ```
 You can declare multiple predicates per key (or attribute) for example

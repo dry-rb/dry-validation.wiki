@@ -14,7 +14,7 @@ You can also re-use a predicate container across multiple schemas:
 
 ``` ruby
 module MyPredicates
-  include Dry::Validation::Predicates
+  include Dry::Logic::Predicates
 
   predicate(:email?) do |value|
     ! /magical-regex-that-matches-emails/.match(value).nil?

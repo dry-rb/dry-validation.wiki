@@ -26,7 +26,7 @@ end
 
 This way we have validations for individual keys and the high-level `:barcode_only` rule which says "barcode can be filled only if both job_number and sample_number are empty".
 
-## Rules Depending On Values From Other Rules
+## Rules Depending On Values From Other Rules (not released yet)
 
 Similar to rules that depend on results from other rules, you can define high-level rules that need to apply additional predicates to values provided by other rules. In example, let's say we want to validate presence of an `email` address but only when `login` value is set to `true`:
 

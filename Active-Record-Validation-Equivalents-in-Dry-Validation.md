@@ -4,7 +4,7 @@ When using ActiveRecord validation, you are declare your validations in the mode
 
 `validates :name, :email, presence: true`
 
-When using Dry Validation, you declare your validation in a seperate schema class using predicates to build up rules.
+When using Dry Validation, you declare your validation in a separate schema class using predicates to build up rules.
 For example:
 
 ```ruby
@@ -87,7 +87,7 @@ Active Record determines numericality either by trying to convert the value to a
 
 In Dry Validation, you can either validate by data type using the build in type predicates  `.int?` `.float?` and `.decimal?` or define a custom predicate to test if the value is a number regardless of data type.
 
-You could use the predicate below to acheive this. Copied from rails 'activemodel/lib/active_model/validations/numericality.rb', line 58
+You could use the predicate below to achieve this. Copied from rails 'activemodel/lib/active_model/validations/numericality.rb', line 58
 
 ```ruby
 def value_is_a_number?(value)
@@ -193,7 +193,7 @@ add `.empty?` into your rule
 **Dry Validation:** `key(:attr) { |attr| attr.empty? | attr.min_size?(int) }`
 
 #### 3.3 `:message`
-Custom messages are implemented through a seperate yaml file (see [wiki page](https://github.com/dryrb/dry-validation/wiki/Error-Messages))
+Custom messages are implemented through a separate yaml file (see [wiki page](https://github.com/dryrb/dry-validation/wiki/Error-Messages))
 
 #### 3.4 `:on`
 To validate based on the state of the object (e.g. create or update) you would need to create a custom rule and access the persisted status of the object.
@@ -210,7 +210,7 @@ def paid_with_card?
 end
 ```
 
-To acheive this in Dry Validation you will need to create a custom rule.
+To achieve this in Dry Validation you will need to create a custom rule.
 
 .1. Initially we declare a rule for each of the attributes we need to reference
 ```ruby
